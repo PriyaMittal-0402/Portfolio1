@@ -1,0 +1,76 @@
+import React, { Component } from "react";
+import "./Header.css";
+import { Fade } from "react-reveal";
+import { NavLink } from "react-router-dom";
+
+import { greeting, settings } from "../../portfolio";
+import SeoHeader from "../seoHeader/SeoHeader";
+
+ // ✅ FIXED PATH
+
+const onMouseEnter = (event, color) => {
+  event.target.style.backgroundColor = color;
+};
+
+const onMouseOut = (event) => {
+  event.target.style.backgroundColor = "transparent";
+};
+
+class Header extends Component {
+  render() {
+    const theme = this.props.theme;
+
+    // ✅ FIXED ROUTE
+    const link = settings.isSplash ? "/splash" : "/home";
+
+    return (
+      <Fade top duration={1000} distance="20px">
+        <SeoHeader />
+
+        <header className="header">
+          <NavLink to={link} className="logo">
+            <span style={{ color: theme.text }}> &lt;</span>
+            <span className="logo-name" style={{ color: theme.text }}>
+              {greeting.logo_name}
+            </span>
+            <span style={{ color: theme.text }}>/&gt;</span>
+          </NavLink>
+
+          <input className="menu-btn" type="checkbox" id="menu-btn" />
+          <label className="menu-icon" htmlFor="menu-btn">
+            <span className="navicon"></span>
+          </label>
+
+          <ul className="menu" style={{ backgroundColor: theme.body }}>
+            {[
+              { path: "/home", name: "Home" },
+              { path: "/education", name: "Education" },
+              { path: "/experience", name: "Experience" },
+              { path: "/projects", name: "Projects" },
+              { path: "/contact", name: "Contact Me" },
+              { path: "/Hobbies", name: "Hobbies" },
+             
+
+            ].map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  activeStyle={{ fontWeight: "bold" }}
+                  style={{ color: theme.text }}
+                  onMouseEnter={(e) =>
+                    onMouseEnter(e, theme.highlight)
+                  }
+                  onMouseOut={onMouseOut}
+                >
+                  {item.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </header>
+      </Fade>
+    );
+  }
+}
+
+export default Header;

@@ -1,0 +1,3 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+c:\Users\Priya\Downloads\DIT_University_Official_Logo.png
